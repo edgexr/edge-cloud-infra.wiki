@@ -22,7 +22,7 @@ Agent facilitates CRM to coordinate and orchestrate cloudlets.
 
 Agent makes tenant billing, quota, and security and isolation possible via a variety of plugins.
 
-## why it is heeded 
+## why it is needed 
 
 
 Agent is a critical architectural element in CRM design. The features listed above are only possible when agent is placed properly with sufficient credentials and access level on the platform. 
