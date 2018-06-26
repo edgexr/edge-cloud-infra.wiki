@@ -157,5 +157,8 @@ The programming of the DNS servers is mostly done by CRM agents as services stat
 
 CRM agent implements custom routing, ingress and load balancing for the clusters to enable external access to the apps.
 
+### TLS termination
+
+Certificates management and TLS termination happen at CRM agent. CRM agent dynamically requires and renews certficates for the app endpoints as needed. This is done using `Lets-encrypt` API and dynamic DNS.
 
 
