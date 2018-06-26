@@ -162,3 +162,12 @@ CRM agent implements custom routing, ingress and load balancing for the clusters
 Certificates management and TLS termination happen at CRM agent. CRM agent dynamically requires and renews certficates for the app endpoints as needed. This is done using `Lets-encrypt` API and dynamic DNS.
 
 
+## Agent and Cluster flavors
+
+There can be multiple flavors, as defined by Controller.  Initially the base type flavor `x1.small` may be a simple three KVM instances with kubernetes cluster in them. This cluster will interface with the Cloudlet default CRM Agent which is shared among all cluster flavors that share the CRM agent.
+
+Another flavor may be called `x1.small-private` which is similar to the `x1.small` except that it will have its own CRM agent.  Each CRM Agent has its own Internet exposed IP address. A Given cloudlet may have one or more such CRM Agents.
+
+Yet another cluster flavor may be for the cases where there is no kubernetes cluster at all. In this flavor, raw KVM instances run. Each KVM instance is capable of running binaries.  Each KVM instance may be based on a tenant specificied image. Each KVM instance may or may not be directly exposed to the Internet, depending on the tenant specification.  This is raw model where everything is manually provisioned and managed. Scaling replicas or HA have to be done manually.
+
+Additional flavors may exist. Flavors can be dynamically created.  Each type of flavor may need some additional plugin support code.
