@@ -10,6 +10,7 @@ This is a getting started guide for building locally for development and local t
 
 * Protoc is used to generate code for etcd, grpc, and our own project
   * Reference: https://developers.google.com/protocol-buffers/
+* gcc. Some libraries use cgo so this is required. Macos will have it already installed.
 * Etcd. Needed for local unit and e2e tests.
 * Redis. Needed for local unit and e2e tests (last tested with version 6.2.4)
 * InfluxDB. Needed for local unit and e2e tests (version: 1.7.6).
@@ -34,12 +35,30 @@ brew upgrade postgres # fixes issues with initdb on version 10.5 not working
 ### Ubuntu
 
 ```
-sudo apt install protobuf-compiler etcd redis influxdb postgresql
+sudo apt install protobuf-compiler gcc etcd redis postgresql jq
 # vault
 curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo apt-key add -
 sudo apt-add-repository "deb [arch=amd64] https://apt.releases.hashicorp.com $(lsb_release -cs) main"
 sudo apt-get update && sudo apt-get install vault
+# influxdb version 1.7.6 for unit-tests
+wget https://dl.influxdata.com/influxdb/releases/influxdb_1.7.6_amd64.deb
+sudo dpkg -i influxdb_1.7.6_amd64.deb
+# helm (for KIND tests)
+wget https://get.helm.sh/helm-v3.5.4-linux-amd64.tar.gz
+tar xvpf helm-v3.5.4-linux-amd64.tar.gz
+sudo cp linux-amd64/helm /usr/local/bin/helm
+# ipset for KIND tests
+sudo apt-get install ipset -y
+
 ```
+On Macos, pg_ctl is on path, but not on Ubuntu. Make sure it's on the path. On Ubuntu we should switch to pg_ctlcluster, but that's not part of the Macos brew package.
+```
+ls /usr/lib/postgresql/<version>/bin
+# add PATH=${PATH}:/usr/lib/postgresql/<version>/bin to .profile or .bashrc or .zsh
+# fix perms on /var/run/postgresql, needs to be done every reboot
+sudo chmod a+rw /var/run/postgresql
+```
+
 ### Extra
 * For local Chef testing:
   * Install chef workstation from https://downloads.chef.io/chef-workstation
