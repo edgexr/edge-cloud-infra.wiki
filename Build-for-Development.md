@@ -1,40 +1,46 @@
-This is a getting started guide for building locally for development and local test. See building for deployment for creating docker images of the services for deployment. This guide is for Macos but the process for Ubuntu is similar.
-
+This is a getting started guide for building locally for development and local test. See building for deployment for creating docker images of the services for deployment. 
 ## Install Tools
 * Install go:
-  * Switch to golang 1.15.2 (switch to 1.17.6 on 2/2/2022 is postponed).
+  * golang 1.15.2 (switch to 1.17.6 on 2/2/2022 is postponed).
+    * https://go.dev/dl/
 * Install Docker:
-  * https://hub.docker.com/editions/community/docker-ce-desktop-mac
-* Install brew (mac osx tool to install other tools) (reference: https://brew.sh/):
-  * /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-* Install protoc. Protoc is used to generate code for etcd, grpc, and our own project
+  * Macos: https://hub.docker.com/editions/community/docker-ce-desktop-mac
+
+### The following tools can be installed by running the commands below for your operating system.
+
+* Protoc is used to generate code for etcd, grpc, and our own project
   * Reference: https://developers.google.com/protocol-buffers/
-  * brew install protobuf
-* Install etcd. One of the unit tests assumes etcd is installed locally.
-  * brew install etcd
-* Install redis, e2e-tests assumes redis server is installed locally (last tested with version 6.2.4)
-  * brew install redis
-* Install InfluxDB (version: 1.7.6) for metrics.
-  * brew install influxdb
-  * Make sure installed version is 1.7.6. If it is not, then uninstall it and install it from this tar pkg:
+* Etcd. Needed for local unit and e2e tests.
+* Redis. Needed for local unit and e2e tests (last tested with version 6.2.4)
+* InfluxDB. Needed for local unit and e2e tests (version: 1.7.6).
+  * Make sure installed version is 1.7.6. If it is not, then uninstall it and install it from this tar pkg on Macos:
     https://dl.influxdata.com/influxdb/releases/influxdb-1.7.6_darwin_amd64.tar.gz
-    * brew uninstall influxdb
+    * brew uninstall influxdb (Macos)
     * Download above tar ball & Untar it
     * Copy influxd binary to /usr/local/bin/
-* Install PostgresSQL for User database:
-  * brew install postgres
-  * brew upgrade postgres (fixes issues with initdb on version 10.5 not working)
-* Install Hashicorp Vault for secrets management(NOTE: make sure the version is >= v1.1.0) 
-  * brew install vault
-  * brew install jq (command line Json processor needed by edge-cloud/vault/setup.sh)
-* For local kubernetes DIND testing (deprecated, we've since moved to KIND):
-  * brew install wget
-  * brew install md5sha1sum
-  * brew install helm@2
-  * brew install helm
-    (for now) mv /usr/local/bin/helm /usr/local/bin/helm3
-    (for now) ln -s /usr/local/opt/helm@2/bin/helm /usr/local/bin/helm
-    If you hit an error "WARNING: "kuberentes-charts.storage.googleapis.com" is deprecated", then you have an old ~/.helm config. Move it away, and run "helm init --client-only"
+* PostgresSQL. Needed for local unit and e2e tests.
+* Hashicorp Vault for secrets management, for local unit and e2e tests (NOTE: make sure the version is >= v1.1.0).
+
+### Macos using brew
+
+* Install brew (mac osx tool to install other tools) (reference: https://brew.sh/):
+  * /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+
+```
+brew install protobuf etcd redis influxdb postgres vault jq
+brew upgrade postgres # fixes issues with initdb on version 10.5 not working
+```
+
+### Ubuntu
+
+```
+sudo apt install protobuf-compiler etcd redis influxdb postgresql
+# vault
+curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo apt-key add -
+sudo apt-add-repository "deb [arch=amd64] https://apt.releases.hashicorp.com $(lsb_release -cs) main"
+sudo apt-get update && sudo apt-get install vault
+```
+### Extra
 * For local Chef testing:
   * Install chef workstation from https://downloads.chef.io/chef-workstation
     * Chef Workstation installs to /opt/chef-workstation/ on macOS / Linux and C:\opscode\chef-workstation\ on Windows
