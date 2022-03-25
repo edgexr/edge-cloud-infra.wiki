@@ -83,7 +83,7 @@ Create a ~/.gitconfig file:
     editor = nano
 ```
 
-### Check out Code
+## Check out Code
 The following retrieves the source code and updates the vendor dependencies.
 
 Note that for our forked version of grpc-gateway, we clone it under it's original unforked path. This allows all the absolute import paths in the code to remain valid.
