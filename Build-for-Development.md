@@ -35,11 +35,15 @@ brew upgrade postgres # fixes issues with initdb on version 10.5 not working
 ### Ubuntu
 
 ```
-sudo apt install protobuf-compiler gcc etcd redis postgresql jq
+sudo apt install protobuf-compiler gcc pkg-config etcd postgresql jq
 # vault
 curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo apt-key add -
 sudo apt-add-repository "deb [arch=amd64] https://apt.releases.hashicorp.com $(lsb_release -cs) main"
 sudo apt-get update && sudo apt-get install vault
+# redis 2.6.4 for unit tests
+wget https://download.redis.io/releases/redis-6.2.4.tar.gz
+tar xpf redis-6.2.4.tar.gz
+(cd redis; make; sudo make install)
 # influxdb version 1.7.6 for unit-tests
 wget https://dl.influxdata.com/influxdb/releases/influxdb_1.7.6_amd64.deb
 sudo dpkg -i influxdb_1.7.6_amd64.deb
@@ -56,6 +60,7 @@ On Macos, pg_ctl is on path, but not on Ubuntu. Make sure it's on the path. On U
 ls /usr/lib/postgresql/<version>/bin
 # add PATH=${PATH}:/usr/lib/postgresql/<version>/bin to .profile or .bashrc or .zsh
 # fix perms on /var/run/postgresql, needs to be done every reboot
+sudo mkdir /var/run/postgresql
 sudo chmod a+rw /var/run/postgresql
 ```
 
