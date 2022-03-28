@@ -4,7 +4,7 @@ The Edge Cloud platform is a distributed global platform for managing edge infra
 
 Resources for making changes to the Edge Cloud platform code.
 
-* [Build setup for developers](https://github.com/mobiledgex/edge-cloud-infra/wiki/Build-for-Development)
+* [Build for Development](https://github.com/mobiledgex/edge-cloud-infra/wiki/Build-for-Development)
 * [Repository Overview](https://github.com/mobiledgex/edge-cloud-infra/wiki/Repository-Overview)
 * Architecture Overview
 * Rebranding
