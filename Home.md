@@ -19,4 +19,6 @@ The deployment scripts are parameterized to deploy to different environments, ty
 * Setup Vault
 * [Setup Chef Server](https://github.com/mobiledgex/edge-cloud-infra/wiki/Setup-Chef-Server)
 * Setup Other Services
+* Build Base and Platform VM images
+* Build Edge Cloud services container images
 * Run Ansible To Deploy Services
