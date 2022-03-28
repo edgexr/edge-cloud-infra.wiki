@@ -1,4 +1,4 @@
-The Edge Cloud platform is contained in several repositories.
+The Edge Cloud platform is divided into several repositories.
 
 ## edge-proto
 
