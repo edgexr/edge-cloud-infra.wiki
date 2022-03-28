@@ -26,10 +26,10 @@ edge-cloud-sdk-android for Android
 edge-cloud-sdk-unity for Unity (open sourced but requires permission to access)
 edge-cloud-sdk-csharp for C#
 
-# edge-cloud-sampleapps
+## edge-cloud-sampleapps
 
 The edge-cloud-sampleapps repository contains sample client applications that include the SDK and can be used for testing and end-to-end (e2e) demonstration of the MobiledgeX platform. This repository is open sourced.
 
-# edge-cloud-qa
+## edge-cloud-qa
 
 The edge-cloud-qa repository contains all the quality assurance (QA) team’s Robot framework test code used to run nightly automated regressions.
