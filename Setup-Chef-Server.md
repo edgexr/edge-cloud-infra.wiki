@@ -19,7 +19,7 @@ chef-server-ctl user-create chefadmin <username> <email-address> <password> --fi
 
 ### Create new organization
 ```
-chef-server-ctl org-create mobiledgex "MobiledgeX Inc."--association_user chefadmin --filename mobiledgex-validator.pem
+chef-server-ctl org-create mobiledgex "MobiledgeX Inc." --association_user chefadmin --filename mobiledgex-validator.pem
 ```
 
 ### Add user to organization
