@@ -6,7 +6,8 @@ Resources for making changes to the Edge Cloud platform code.
 
 * [Build for Development](https://github.com/mobiledgex/edge-cloud-infra/wiki/Build-for-Development)
 * [Repository Overview](https://github.com/mobiledgex/edge-cloud-infra/wiki/Repository-Overview)
-* Architecture Overview
+* [Architecture Overview](https://github.com/mobiledgex/edge-cloud-infra/wiki/Architecture-Overview)
+* [Cloudlet Architecture](https://github.com/mobiledgex/edge-cloud-infra/wiki/Cloudlet-Architecture)
 * Rebranding
 
 ## Deployment
