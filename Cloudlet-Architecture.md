@@ -4,6 +4,9 @@ The Edge-Cloud cloudlet is a collection of services and infrastructure that allo
 ## Overview
 
 ### Basic Components
+
+![cloudlet_overview](https://user-images.githubusercontent.com/38672162/160709245-c88b3166-1b52-4829-8d13-2f82b0023b81.jpg)
+
 A simplified block diagram of the cloudlet above shows the basic components. A pair of Edge-Cloud services, the Cloudlet Resource Manager (CRM) and Shepherd, manage the cloudlet by talking to both the upstream regional Controller, and the Operator-owned Infrastructure Orchestrator API. If possible, these run locally on top of the cloudlet’s infrastructure.
 
 The CRM translates infrastructure-independent requests for application deployment from the Controller into a set of infrastructure-dependent actions. This involves calling the orchestrator’s API to create infrastructure objects, and then directly or indirectly provisioning these objects to deploy the application. Once applications are deployed, client devices can connect to them.
@@ -65,17 +68,25 @@ For applications that require a dedicated public IP or require no port mapping, 
 ## No-Router Data Path
 The operator has no router in the data path, and each load balancer (Root, dedicated) bridges between the external network and the internal network. An example is shown below for a VM orchestrator.
 
+![no-router-dp-lbs](https://user-images.githubusercontent.com/38672162/160709316-8b0192e6-ca2b-4cec-bf93-9aa2d7685fb1.jpg)
+
 ## Router Data Path
 The operator does not allow VMs to bridge between the external and internal networks, and instead has a router to do so. All load balancers have only a single leg on the external network, and traffic to the internal network must be forwarded through the router. An example is shown below.
 
+![router-dp-lbs](https://user-images.githubusercontent.com/38672162/160709375-cc82e3d3-1085-44ca-829a-f666f7a77d0f.jpg)
+
 ## Floating IP Data Path
 The Teclo does not allow public IPs to be assigned directly to the load balancers that receive traffic from the external network, instead assigning a floating IP to the load balancer that is translated (NAT’d) at the router. An additional internal network is used to segregate the translated subnet from the internal subnet. An example is shown below.
+
+![floating-ip-dp](https://user-images.githubusercontent.com/38672162/160709416-840fabd5-6027-4237-b265-a105bb1fdbc3.jpg)
 
 ## Data Path Redundancy
 In some cases data path redundancy is desired. Any router is owned by the operator, so they are responsible for router redundancy. At the load balancer, we use a virtual IP (VIP) shared across two load balancer VMs for redundancy. Similarly, at the Kubernetes cluster we use a VIP shared across all nodes to direct traffic to. This allows for traffic to quickly and automatically be shifted to a different VM in both cases if the VM goes down. The kubernetes cluster VIP is implemented via MetalLB.
 
 # Metrics and Alerts
 Various sources of metrics on the cloudlet are scraped by either Prometheus instances, or directly by Shepherd. Shepherd then pushes these metrics up to the Controller, where they are stored in an InfluxDB database. Requests for metrics from the external MC API pull metrics directly from the InfluxDB database.
+
+![metrics-scraping](https://user-images.githubusercontent.com/38672162/160709469-512bd4d3-2a3d-43f5-befa-98da30127d59.jpg)
 
 The above diagram shows all the sources of metrics, including the infrastructure orchestrator, any docker App VMs, Kubernetes clusters, and envoy load balancers. In cases where an endpoint exports a Prometheus-compatible scrape API, Prometheus is used so that alerts can be defined in Prometheus. Shepherd then scrapes those Prometheus instances, and also any targets that do not provide a Prometheus-compatible API endpoint. Shepherd does not have its own alert engine so measurements scraped directly cannot be used for alerts.
 
