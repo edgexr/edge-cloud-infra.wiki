@@ -1,4 +1,3 @@
-## Setup Chef Server
 Following are the steps required to setup chef infra server on Ubuntu and configure it to work with MobiledgeX services. Following steps are tested with Ubuntu 18.04 and Chef server version 13.2.0.
 
 ### Download & install Chef Infra Server package
