@@ -8,7 +8,6 @@ Resources for making changes to the Edge Cloud platform code.
 * [Repository Overview](https://github.com/mobiledgex/edge-cloud-infra/wiki/Repository-Overview)
 * [Architecture Overview](https://github.com/mobiledgex/edge-cloud-infra/wiki/Architecture-Overview)
 * [Cloudlet Architecture](https://github.com/mobiledgex/edge-cloud-infra/wiki/Cloudlet-Architecture)
-* Rebranding
 
 ## Deployment
 
@@ -16,10 +15,11 @@ Resources for deploying the Edge Cloud platform. The Edge Cloud platform consist
 
 The deployment scripts are parameterized to deploy to different environments, typically a main or production environment, a QA (testing) environment, and others like staging, dev, and upgrade. You may see references to these different environments in the documentation.
 
-* DNS Account Requirements
+* [DNS Account Requirements](https://github.com/mobiledgex/edge-cloud-infra/wiki/DNS-Account-Requirements)
 * Setup Vault
 * [Setup Chef Server](https://github.com/mobiledgex/edge-cloud-infra/wiki/Setup-Chef-Server)
 * Setup Other Services
 * Build Base and Platform VM images
 * Build Edge Cloud services container images
 * Run Ansible To Deploy Services
+* [Current Release](https://github.com/mobiledgex/edge-cloud-infra/wiki/Current-Release)
