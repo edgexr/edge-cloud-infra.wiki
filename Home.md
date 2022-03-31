@@ -20,7 +20,7 @@ The deployment scripts are parameterized to deploy to different environments, ty
 * [Setup Chef Server](https://github.com/mobiledgex/edge-cloud-infra/wiki/Setup-Chef-Server)
 * Setup Other Services
 * [Current Release](https://github.com/mobiledgex/edge-cloud-infra/wiki/Current-Release)
-* Build Base VM image (can be skipped if using current release VM image)
+* [Build Base VM image](https://github.com/mobiledgex/edge-cloud-infra/blob/master/openstack-tenant/packer/README.md) (can be skipped if using current release VM image)
 * Build Edge Cloud services container images (can be skipped if using current release container images)
 * Run Ansible To Deploy Services
 
