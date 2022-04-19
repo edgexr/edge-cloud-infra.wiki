@@ -3,6 +3,7 @@
 The following advisory notice is intended to communicate important fixes that have been completed for a series of recently identified security vulnerabilities. Due to the critical nature of these fixes, it is advised that any users immediately deploy the latest version, specifically [Release 3.0 HF5.](https://github.com/mobiledgex/edge-cloud-monorepo/releases/tag/2021-08-14-21). 
 
 **Impacted Version(s)**: all releases prior to Release 3.0 HF5
+
 **Fixed Version**: Release 3.0 HF5. 
 
 The following security vulnerabilities are fixed in Release 3.0 HF5: 
