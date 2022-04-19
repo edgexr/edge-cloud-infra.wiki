@@ -14,7 +14,6 @@ The following security vulnerabilities are fixed in Release 3.0 HF5:
 * 104446 (High) - Access to logs by newly unassigned registered users
 * 104395 (Medium) - Insufficient session expiration
 * 104406 (Medium) - Account creation and password reset emails vulnerable to phishing
-* 104418 (Medium) - Cleartext secrets at rest in GitHub repository 
 * 104438 (Medium) - Insufficient Authorization 
 * 104439 (Medium) - Authorization bypass (alert receiver deletion) 
 * 104447 (Medium) - Disclosure of cluster and app instance information 
