@@ -83,7 +83,7 @@ For example: "brew reinstall postgres"
 Go only has one workspace, and it is typically at ~/go/src.
 
 ```
-mkdir -p ~/go/src/github.com/mobiledgex/
+mkdir -p ~/go/src/github.com/edgexr/
 ```
 
 If needed, add the following to ~/.bash_profile (create it if it doesn't exist) for bash shell users. If you're using zsh, add it to ~/.zshrc instead. If you're using a different shell, you'll have to figure out which shell config file to add it to. You can check which shell you're using by echo $SHELL.
@@ -120,11 +120,11 @@ Note that for our forked version of grpc-gateway, we clone it under it's origina
 ```
 mkdir -p ~/go/src/github.com/grpc-ecosystem
 cd ~/go/src/github.com/grpc-ecosystem
-git clone https://github.com/mobiledgex/grpc-gateway.git
-cd ~/go/src/github.com/mobiledgex/
-git clone https://github.com/mobiledgex/edge-proto.git
-git clone https://github.com/mobiledgex/edge-cloud.git
-git clone https://github.com/mobiledgex/edge-cloud-infra.git
+git clone https://github.com/edgexr/grpc-gateway.git
+cd ~/go/src/github.com/edgexr/
+git clone https://github.com/edgexr/edge-proto.git
+git clone https://github.com/edgexr/edge-cloud.git
+git clone https://github.com/edgexr/edge-cloud-infra.git
 cd edge-cloud
 GO111MODULE=on go mod download
 make tools

@@ -87,7 +87,7 @@ log_location              STDOUT
 node_name                 "chefadmin"
 client_key                "#{current_dir}/chefadmin.pem"
 chef_server_url           "https://chef.mobiledgex.net/organizations/mobiledgex"
-cookbook_path             [ "#{home_dir}/go/src/github.com/mobiledgex/edge-cloud-infra/chef/cookbooks/" ]
+cookbook_path             [ "#{home_dir}/go/src/github.com/edgexr/edge-cloud-infra/chef/cookbooks/" ]
 ```
 * Make sure `chefadmin.pem` is present in the current working direction (.i.e. at `~/.chef/`). Also, ensure that cookbook path is to `chef/cookbooks` directory under edge-cloud-infra repo
 * Once above is setup you should be able to use Knife commands to get info from Chef-server. For example:
@@ -195,7 +195,7 @@ knife cookbook show <cookbook-name>
 ### Push all the policygroups from MobiledgeX edge-cloud-infra repository to appropriate setup
 * Setup can be `main/qa/stage/upg` etc
 ```
-cd ~/go/src/github.com/mobiledgex/edge-cloud-infra/chef/policyfiles
+cd ~/go/src/github.com/edgexr/edge-cloud-infra/chef/policyfiles
 chef install docker_crm.rb
 chef install base.rb
 chef install k8s_crm.rb
