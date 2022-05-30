@@ -120,7 +120,7 @@ Note that for our forked version of grpc-gateway, we clone it under it's origina
 ```
 mkdir -p ~/go/src/github.com/grpc-ecosystem
 cd ~/go/src/github.com/grpc-ecosystem
-git clone https://github.com/edgexr/grpc-gateway.git
+git clone https://github.com/grpc-ecosystem/grpc-gateway.git
 cd ~/go/src/github.com/edgexr/
 git clone https://github.com/edgexr/edge-proto.git
 git clone https://github.com/edgexr/edge-cloud.git
