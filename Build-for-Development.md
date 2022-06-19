@@ -59,10 +59,11 @@ On Macos, pg_ctl is on path, but not on Ubuntu. Make sure it's on the path. On U
 ```
 ls /usr/lib/postgresql/<version>/bin
 # add PATH=${PATH}:/usr/lib/postgresql/<version>/bin to .profile or .bashrc or .zsh
-# fix perms on /var/run/postgresql, needs to be done every reboot
-sudo mkdir /var/run/postgresql
-sudo chmod a+rw /var/run/postgresql
 ```
+
+### WSL Notes
+
+If running on Windows Subsystem Linux, there are problems using the Windows Docker Desktop. Because the contains actually run in windows, when the container tries to connect to processing running on the host, it ends up in the windows host, not the WSL linux host. Therefore our e2e tests fail because the containers are trying to reach processes on the linux host. This has worked in the past but it has also stopped working recently. Instead, install docker directly in WSL linux via https://docs.docker.com/engine/install/ubuntu/. Then you will need to enable the docker service after each reboot via `sudo service docker start`.
 
 ### Extra
 * For local Chef testing:
